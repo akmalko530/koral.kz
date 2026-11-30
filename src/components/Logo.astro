@@ -1,0 +1,9 @@
+---
+// Логотип: «ISS K◯ral» — знак стоит на месте буквы «o», как в презентации клиента.
+import Emblem from './Emblem.astro';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<a class={`logo ${cls}`} href="/" aria-label="ISS Koral — на главную">
+  <span class="logo-iss">ISS</span><span class="logo-word">K<Emblem class="logo-o" />ral</span>
+</a>

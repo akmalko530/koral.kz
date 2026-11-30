@@ -1,0 +1,9 @@
+---
+// Точечная карта Казахстана (точки — src/data/kz-dots.json, см. scripts/kz-map.mjs).
+// Точки загораются волной с запада на восток, когда карта попадает на экран.
+import map from '../data/kz-dots.json';
+const S = 10;
+---
+<svg class="kzmap" viewBox={`-4 -4 ${map.w * S + 8} ${map.h * S + 8}`} role="img" aria-label="Карта Казахстана: работаем во всех регионах">
+  {map.dots.map(([x, y]) => <circle cx={x * S + S / 2} cy={y * S + S / 2} r="3.1" style={`--d:${(x * 22 + y * 6)}ms`} />)}
+</svg>

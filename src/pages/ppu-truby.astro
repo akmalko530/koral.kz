@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+const layers = [
+  { id: 'steel', color: '#9aa1a8', t: 'Стальная труба', d: 'Несёт теплоноситель. Диаметр подбираем под проект — изготавливаем трубы любых диаметров.' },
+  { id: 'foam', color: '#f39a4e', t: 'Пенополиуретан (ППУ)', d: 'Теплоизоляционный слой: удерживает тепло и снижает потери в сети.' },
+  { id: 'shell', color: '#3d3d3d', t: 'Защитная оболочка', d: 'Защищает изоляцию от влаги и повреждений при прокладке и эксплуатации.' },
+];
+---
+<Base
+  title="Производство ППУ труб и поставка металлических труб | ISS Koral"
+  description="Изготовление труб в ППУ-изоляции любых диаметров и поставка металлических труб напрямую, без посредников. Контроль качества на каждом этапе. Доставка по Казахстану своей техникой."
+>
+  <PageHero title="Производство ППУ труб" crumb="ППУ трубы" img="/img/s-ppu.webp">
+    <p class="lead">Изготавливаем трубы в ППУ-изоляции любых диаметров и поставляем металлические трубы — напрямую, без посредников.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap ppu">
+      <div>
+        <Tag n="01">Производство</Tag>
+        <h2>Своё производство — свой контроль</h2>
+        <ul class="checks">
+          <li><Icon name="check" />Изготовление труб в ППУ-изоляции любых диаметров</li>
+          <li><Icon name="check" />Контроль качества на каждом этапе</li>
+          <li><Icon name="check" />Работа без посредников</li>
+          <li><Icon name="check" />Доставка на объект своей техникой</li>
+        </ul>
+        <a class="btn btn--orange" href="#raschet">Запросить расчёт<Icon name="arrow" /></a>
+      </div>
+      <div class="ppu-visual" data-reveal>
+        <img src="/img/pipe.webp" alt="Труба в ППУ-изоляции крупным планом" width="900" height="600" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet sheet-grid" aria-labelledby="xsec-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="02">Устройство трубы</Tag>
+          <h2 id="xsec-title">Что внутри ППУ-трубы</h2>
+        </div>
+        <p class="lead">Труба в ППУ-изоляции — это «труба в трубе». Наведите на слой, чтобы увидеть его на разрезе.</p>
+      </div>
+      <div class="xsec" data-xsec>
+        <svg viewBox="0 0 400 400" role="img" aria-label="Разрез ППУ-трубы: стальная труба, слой пенополиуретана, защитная оболочка">
+          <circle class="xsec-layer" data-layer="shell" cx="200" cy="200" r="190" fill="#3d3d3d" />
+          <circle class="xsec-layer" data-layer="foam" cx="200" cy="200" r="172" fill="#f39a4e" />
+          <g class="xsec-layer" data-layer="foam" opacity=".25" fill="#fff">
+            {Array.from({ length: 70 }, (_, k) => {
+              const a = k * 2.399, r = 120 + ((k * 37) % 48);
+              return <circle cx={200 + Math.cos(a) * r} cy={200 + Math.sin(a) * r} r={1.5 + (k % 3)} />;
+            })}
+          </g>
+          <circle class="xsec-layer" data-layer="steel" cx="200" cy="200" r="112" fill="#9aa1a8" />
+          <circle cx="200" cy="200" r="96" fill="#f1eee8" />
+          <circle cx="200" cy="200" r="96" fill="none" stroke="#7d848b" stroke-width="2" />
+        </svg>
+        <ul class="xsec-legend">
+          {layers.map((l) => (
+            <li data-layer-item={l.id} tabindex="0"><i style={`background:${l.color}`}></i><div><b>{l.t}</b><span>{l.d}</span></div></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="postavka" aria-labelledby="supply-title">
+    <div class="wrap split">
+      <div>
+        <Tag n="03">Поставки</Tag>
+        <h2 id="supply-title" style="margin-bottom:24px">Поставка металлических труб и материалов</h2>
+        <p class="lead">Поставляем металлические трубы и материалы для объекта напрямую. Работаем с поставщиками металлопродукции и электротехники.</p>
+        <p style="margin-top:28px"><a class="link-arrow" href="/o-kompanii/#partnery">Наши партнёры<Icon name="arrow" /></a></p>
+      </div>
+      <div class="photo" style="aspect-ratio: 16 / 9">
+        <img src="/img/base.webp" alt="Трубы и техника на производственной базе" width="2000" height="1125" loading="lazy" />
+        <div class="photo-cap"><span>Собственная база</span><span>2 000 м²</span></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const x = document.querySelector<HTMLElement>('[data-xsec]');
+  if (x) {
+    for (const li of x.querySelectorAll<HTMLElement>('[data-layer-item]')) {
+      const on = () => (x.dataset.hl = li.dataset.layerItem);
+      const off = () => delete x.dataset.hl;
+      li.addEventListener('mouseenter', on);
+      li.addEventListener('focus', on);
+      li.addEventListener('mouseleave', off);
+      li.addEventListener('blur', off);
+    }
+  }
+</script>

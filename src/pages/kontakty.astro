@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site';
+---
+<Base
+  title="Контакты ISS Koral — расчёт проекта"
+  description={`Свяжитесь с ISS Koral для расчёта проекта: телефон ${site.phone}, WhatsApp, почта ${site.email}. Работаем по всему Казахстану.`}
+>
+  <PageHero title="Контакты" crumb="Контакты" img="/img/helmet.webp">
+    <p class="lead">Свяжитесь с нами для расчёта проекта — по телефону, в WhatsApp или по почте.</p>
+  </PageHero>
+
+  <section class="section sheet">
+    <div class="wrap">
+      <Tag n="01">Связаться</Tag>
+      <div class="contacts">
+        <div class="contact">
+          <span class="mono">Телефон</span>
+          <b>{site.phone}</b>
+          <a class="btn btn--orange" href={`tel:${site.phoneHref}`}><Icon name="phone" />Позвонить</a>
+        </div>
+        <div class="contact">
+          <span class="mono">WhatsApp</span>
+          <b>{site.phone}</b>
+          <a class="btn btn--ghost" href={waLink(`Здравствуйте! Пишу с сайта ${site.domain}. `)} target="_blank" rel="noopener"><Icon name="wa" />Написать</a>
+        </div>
+        <div class="contact">
+          <span class="mono">Почта</span>
+          <b>{site.email}</b>
+          <p>Удобно для тендерной документации, проектов и смет.</p>
+          <a class="btn btn--ghost" href={`mailto:${site.email}`}><Icon name="mail" />Написать письмо</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

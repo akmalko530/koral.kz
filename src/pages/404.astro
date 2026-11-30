@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Emblem from '../components/Emblem.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Страница не найдена — ISS Koral" description="Такой страницы на сайте нет." raschet={false}>
+  <section class="notfound">
+    <div class="wrap">
+      <Emblem />
+      <p class="mono accent">Ошибка 404</p>
+      <h1>Такой страницы нет</h1>
+      <p class="lead" style="margin:20px auto 32px">Возможно, адрес набран с ошибкой или страница переехала.</p>
+      <a class="btn btn--orange" href="/">На главную<Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>

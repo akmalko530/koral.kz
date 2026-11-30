@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tag from '../components/Tag.astro';
+import { repair } from '../data/services';
+const principles = [
+  { t: 'Диагностика', d: 'Сначала определяем состояние оборудования и причину неисправности.' },
+  { t: 'Восстановление', d: 'Ремонтируем и восстанавливаем узлы, при необходимости — модернизируем.' },
+  { t: 'Контроль', d: 'Проверяем результат приборами и точными методами контроля.' },
+  { t: 'Обслуживание', d: 'Поддерживаем исправное состояние и продлеваем срок службы.' },
+];
+---
+<Base
+  title="Ремонт котлов, трубопроводов и вращающихся механизмов | ISS Koral"
+  description="Обслуживание и модернизация котельного оборудования, газопроводные панели, ремонт вращающихся механизмов и трубопроводных систем. Диагностика и контроль качества."
+>
+  <PageHero title="Ремонт и модернизация оборудования" crumb="Ремонт" img="/img/repair.webp">
+    <p class="lead">Обслуживание и диагностика котлов, газопроводных панелей, вращающихся механизмов и трубопроводов. Продлеваем срок службы оборудования.</p>
+  </PageHero>
+
+  <section class="section sheet">
+    <div class="wrap split">
+      <div class="split-media">
+        <Tag n="01">Что ремонтируем</Tag>
+        <h2 style="margin-bottom:36px">Четыре направления ремонта</h2>
+        <div class="photo" style="aspect-ratio: 3 / 2">
+          <img src="/img/plant.webp" alt="Трубопроводы и оборудование промышленного объекта" width="1536" height="1024" loading="lazy" />
+          <div class="photo-cap"><span>Трубопроводные системы</span><span>Промышленность</span></div>
+        </div>
+      </div>
+      <ol class="numbered">
+        {repair.map((r) => <li><span class="mono">{r.n}</span><h3>{r.title}</h3><p>{r.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="02">Порядок работ</Tag>
+          <h2>От диагностики до обслуживания</h2>
+        </div>
+        <p class="lead">Работы выполняем с применением оборудования и точных методов контроля — чтобы техника работала надёжно и без простоев.</p>
+      </div>
+      <ol class="numbered" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;border-top:0">
+        {principles.map((s, i) => (
+          <li style="border-top:1px solid var(--line-dark)"><span class="mono">0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>

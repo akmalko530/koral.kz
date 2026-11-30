@@ -1,0 +1,6 @@
+---
+// Подпись раздела в духе штампа чертежа: «узел» на шине + номер листа + название.
+interface Props { n: string; class?: string }
+const { n, class: cls = '' } = Astro.props;
+---
+<p class={`tag ${cls}`}><span class="tag-node" aria-hidden="true"></span><span class="tag-n">{n}</span><span class="tag-t"><slot /></span></p>

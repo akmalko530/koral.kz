@@ -1,0 +1,14 @@
+// Настройки Cloudflare (Workers Builds) для тестового адреса koral-kz.akmalko530.workers.dev.
+// Cloudflare собирает сайт командой `npm run build` и выкладывает папку dist/ как статические файлы.
+// Каждый push в main пересобирает сайт. Тестовая сборка закрыта от поисковиков (astro.config.mjs).
+// Боевой koral.kz будет на хостинге в Казахстане (npm run build:prod → архив), этот файл на него не влияет.
+{
+  "name": "koral-kz",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    // Несуществующий адрес → наша страница 404.html с кодом 404
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import { smr, fleet } from '../data/services';
+import { site } from '../data/site';
+const steps = [
+  { t: 'Расчёт', d: 'Изучаем задачу и документацию по объекту, считаем объём работ и материалов.' },
+  { t: 'Материалы', d: 'Поставляем трубы и материалы сами, ППУ-трубы — со своего производства.' },
+  { t: 'Монтаж', d: 'Выходим на объект своими бригадами и своей спецтехникой.' },
+  { t: 'Сдача', d: 'Контролируем качество на каждом этапе и сдаём объект заказчику.' },
+];
+---
+<Base
+  title="Строительство ЛЭП, подстанций и тепловых сетей — СМР в энергетике | ISS Koral"
+  description="Строительство и реконструкция ВЛ и СИП, монтаж подстанций ТП, КТП, БКТП, тепловые сети в ППУ-изоляции, промышленная энергетика. Своя техника, работаем по всему Казахстану."
+>
+  <PageHero title="Строительство и монтаж в энергетике" crumb="Строительство" img="/img/s-vl.webp">
+    <p class="lead">Линии электропередачи, подстанции, тепловые сети и энергетика промышленных объектов — строительство, реконструкция и модернизация под ключ.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <Tag n="01">Что строим</Tag>
+      <div class="smr">
+        {smr.map((s, i) => (
+          <article class="smr-card" id={s.id}>
+            <div class="smr-img"><img src={s.img} alt={s.title} width="590" height="590" loading="lazy" /></div>
+            <div class="smr-body">
+              <span class="mono">0{i + 1} / 04</span>
+              <h2 style="font-size:clamp(22px,2.2vw,28px)">{s.title}</h2>
+              <p>{s.text}</p>
+              <ul class="scope">{s.scope.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet sheet-grid">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="02">Как работаем</Tag>
+          <h2>Одна команда от материалов до сдачи</h2>
+        </div>
+        <p class="lead">Своя техника, своя база в {site.baseArea} м² и своё производство ППУ труб — меньше звеньев, быстрее запуск объекта.</p>
+      </div>
+      <ol class="numbered" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;border-top:0">
+        {steps.map((s, i) => (
+          <li style="border-top:1px solid var(--line-paper)"><span class="mono">0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <Tag n="03">Спецтехника</Tag>
+        <h2 style="margin-bottom:24px">Своя техника на объекте</h2>
+        <p class="lead">Фура, погрузчик, грейдер, бульдозер, экскаватор и кран — работаем без аренды и без ожидания чужой техники.</p>
+        <p style="margin-top:28px"><a class="link-arrow" href="/o-kompanii/#tehnika">Техника и база<Icon name="arrow" /></a></p>
+      </div>
+      <ol class="numbered">
+        {fleet.map((f, i) => <li><span class="mono">0{i + 1}</span><h3>{f.name}</h3><p>{f.role}</p></li>)}
+      </ol>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import Emblem from '../components/Emblem.astro';
+import Icon from '../components/Icon.astro';
+import Tag from '../components/Tag.astro';
+import KzMap from '../components/KzMap.astro';
+import { site } from '../data/site';
+import { directions, smr, repair, fleet, partners } from '../data/services';
+const years = new Date().getFullYear() - site.since;
+---
+<Base
+  title="ISS Koral — строительство, ремонт и поставка для энергетики в Казахстане"
+  description="СМР в энергетике: ЛЭП и СИП, подстанции ТП/КТП/БКТП, тепловые сети в ППУ. Ремонт котлов и трубопроводов, производство ППУ труб. Собственная техника и база, работаем по всему Казахстану."
+>
+  <section class="hero">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/img/hero-sm.webp" />
+        <img src="/img/hero.webp" alt="Бригада ISS Koral на объекте у линии электропередачи" width="2400" height="1169" fetchpriority="high" />
+      </picture>
+    </div>
+    <div class="wrap hero-body">
+      <p class="hero-eyebrow mono"><span>ISS Koral</span><span>Энергетика</span><span>С {site.since} года</span></p>
+      <h1>Энергетика <span class="accent">полного цикла</span><small>Строительство ЛЭП и подстанций, тепловые сети и ППУ-трубы, ремонт котлов и трубопроводов — от поставки материалов до сдачи объекта.</small></h1>
+      <div class="hero-actions">
+        <a class="btn btn--orange" href="#raschet">Рассчитать проект<Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={`tel:${site.phoneHref}`}><Icon name="phone" />{site.phone}</a>
+      </div>
+      <div class="stamp">
+        <div><b>{site.since}</b><span>на рынке</span></div>
+        <div><b>{site.staff}</b><span>сотрудников</span></div>
+        <div><b>{site.regions}</b><span>регионов Казахстана</span></div>
+        <div><b>{site.objects}</b><span>объектов в разных городах</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Полный цикл: четыре направления = четыре сегмента знака -->
+  <section class="section sheet sheet-grid" aria-labelledby="cycle-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="01">Полный цикл работ</Tag>
+          <h2 id="cycle-title">Берём ответственность за результат</h2>
+        </div>
+        <p class="lead">Строим, ремонтируем, производим и поставляем сами — без цепочки субподрядчиков. Объект ведёт одна команда от материалов до запуска.</p>
+      </div>
+      <div class="cycle" data-cycle>
+        <div class="cycle-mark" data-active="0" data-reveal>
+          <Emblem title="Знак ISS Koral: четыре направления полного цикла" />
+          <div class="cycle-center"><b data-cycle-n>01</b><span>из 4 направлений</span></div>
+        </div>
+        <ol class="cycle-list">
+          {directions.map((d, i) => (
+            <li class={`cycle-item ${i === 0 ? 'is-active' : ''}`} data-seg={i}>
+              <span class="mono">{d.n}</span>
+              <h3><a href={d.href}>{d.title}</a></h3>
+              <Icon name="arrow" />
+              <p>{d.short}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- СМР -->
+  <section class="section" aria-labelledby="smr-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="02">СМР в энергетике</Tag>
+          <h2 id="smr-title">Ключевые сервисы</h2>
+        </div>
+        <p class="lead">Линии электропередачи, подстанции, тепловые сети и промышленная энергетика — строительство, реконструкция и монтаж под ключ.</p>
+      </div>
+      <div class="smr">
+        {smr.map((s, i) => (
+          <article class="smr-card">
+            <div class="smr-img"><img src={s.img} alt={s.title} width="590" height="590" loading="lazy" /></div>
+            <div class="smr-body">
+              <span class="mono">0{i + 1} / 04</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <ul class="scope">{s.scope.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:32px"><a class="link-arrow" href="/stroitelstvo/">Подробнее о строительстве и монтаже<Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- Ремонт -->
+  <section class="section sheet" aria-labelledby="repair-title">
+    <div class="wrap split">
+      <div class="split-media">
+        <Tag n="03">Обслуживание и диагностика</Tag>
+        <h2 id="repair-title" style="margin-bottom:36px">Продлеваем срок службы оборудования</h2>
+        <div class="photo" style="aspect-ratio: 16 / 10">
+          <img src="/img/repair.webp" alt="Инженер ISS Koral проводит ремонт турбинного оборудования" width="1600" height="794" loading="lazy" />
+          <div class="photo-cap"><span>Ремонт</span><span>Вращающиеся механизмы</span></div>
+        </div>
+      </div>
+      <ol class="numbered">
+        {repair.map((r) => (
+          <li><span class="mono">{r.n}</span><h3>{r.title}</h3><p>{r.text}</p></li>
+        ))}
+        <li><span class="mono">→</span><h3><a class="link-arrow" href="/remont/">Все работы по ремонту<Icon name="arrow" /></a></h3></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ППУ -->
+  <section class="section" aria-labelledby="ppu-title">
+    <div class="wrap ppu">
+      <div>
+        <Tag n="04">Производство и поставки</Tag>
+        <h2 id="ppu-title">Трубы в ППУ-изоляции — на своём производстве</h2>
+        <ul class="checks">
+          <li><Icon name="check" />Изготовление труб в ППУ-изоляции любых диаметров</li>
+          <li><Icon name="check" />Поставка металлических труб</li>
+          <li><Icon name="check" />Работа без посредников</li>
+          <li><Icon name="check" />Контроль качества на каждом этапе</li>
+        </ul>
+        <a class="btn btn--orange" href="/ppu-truby/">Производство ППУ труб<Icon name="arrow" /></a>
+      </div>
+      <div class="ppu-visual" data-reveal>
+        <img src="/img/pipe-core.webp" alt="Труба в ППУ-изоляции: стальная труба, слой пенополиуретана и оболочка" width="900" height="600" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Ресурсы -->
+  <section class="section sheet sheet-grid" aria-labelledby="res-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="05">Технические ресурсы</Tag>
+          <h2 id="res-title">Своя база и своя спецтехника</h2>
+        </div>
+        <p class="lead">Работаем на собственной технике и собственной производственной базе — не ждём подрядчиков и быстрее выходим на объект.</p>
+      </div>
+      <div class="base">
+        <div class="base-photo">
+          <img src="/img/base.webp" alt="Производственная база ISS Koral с техникой и трубами" width="2000" height="1125" loading="lazy" />
+          <div class="base-area"><b>{site.baseArea}<small> м²</small></b><span>собственная база</span></div>
+        </div>
+        <div class="fleet">
+          <h3>Спецтехника</h3>
+          <ul>
+            {fleet.map((f, i) => <li><span class="mono">0{i + 1}</span><b>{f.name}</b><span>{f.role}</span></li>)}
+          </ul>
+          <img class="fleet-loader" src="/img/loader.webp" alt="" width="1100" height="600" loading="lazy" />
+        </div>
+      </div>
+      <div class="why">
+        <div class="why-item">
+          <span class="mono">Почему выбирают нас / 01</span>
+          <h3>Собственные ресурсы</h3>
+          <p>Своя техника и производственная база исключают зависимость от подрядчиков и ускоряют запуск объектов.</p>
+        </div>
+        <div class="why-item">
+          <span class="mono">Почему выбирают нас / 02</span>
+          <h3>Опыт сложных проектов</h3>
+          <p>{years} лет на рынке и технически сложные объекты за плечами — быстро адаптируемся под требования заказчика и работаем в сжатые сроки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- География -->
+  <section class="section" aria-labelledby="geo-title">
+    <div class="wrap">
+      <Tag n="06">География</Tag>
+      <div class="geo">
+        <div data-reveal><KzMap /></div>
+        <div>
+          <h2 id="geo-title" style="font-size:clamp(32px,4vw,52px)">Работаем по всему Казахстану</h2>
+          <p class="lead" style="margin:20px 0 32px">Мобильные бригады и собственная техническая база позволяют быстро начать работу в любом регионе страны.</p>
+          <div class="geo-nums">
+            <div><b>{site.regions}</b><span>регионов покрытия по Казахстану</span></div>
+            <div><b>{site.objects}</b><span>объектов в разных городах страны</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Партнёры -->
+  <section class="section sheet" aria-labelledby="partners-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="07">Нам доверяют</Tag>
+          <h2 id="partners-title">Партнёры</h2>
+        </div>
+        <p class="lead">Поставщики оборудования, электротехники и металлопродукции, с которыми мы работаем.</p>
+      </div>
+      <div class="partners">
+        {partners.map((p) => (
+          <div class="partner">
+            <div class="partner-logo"><img src={p.logo} alt={`Логотип ${p.name}`} loading="lazy" /></div>
+            <b>{p.name}</b>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Обязательства -->
+  <section class="band" aria-labelledby="band-title">
+    <div class="band-bg"><img src="/img/plant.webp" alt="" width="1536" height="1024" loading="lazy" /></div>
+    <div class="wrap">
+      <Tag n="08">Когда важен результат</Tag>
+      <h2 id="band-title">Берём на себя весь объект</h2>
+      <ul class="band-list">
+        <li>Реализацию проекта</li>
+        <li>Соблюдение сроков</li>
+        <li>Гарантию на работы</li>
+        <li>Надёжность результата</li>
+        <li>Открытое сотрудничество</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Полный цикл: подсветка сегмента знака. Сам перебирает направления, при наведении — показывает выбранное.
+  const root = document.querySelector<HTMLElement>('[data-cycle]');
+  if (root) {
+    const mark = root.querySelector<HTMLElement>('.cycle-mark')!;
+    const num = root.querySelector<HTMLElement>('[data-cycle-n]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('.cycle-item')];
+    let i = 0, hold = false;
+    const show = (n: number) => {
+      i = n;
+      mark.dataset.active = String(n);
+      num.textContent = `0${n + 1}`;
+      items.forEach((it, k) => it.classList.toggle('is-active', k === n));
+    };
+    items.forEach((it, k) => {
+      it.addEventListener('mouseenter', () => { hold = true; show(k); });
+      it.addEventListener('mouseleave', () => { hold = false; });
+      it.addEventListener('focusin', () => { hold = true; show(k); });
+      it.addEventListener('focusout', () => { hold = false; });
+    });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) setInterval(() => { if (!hold && !document.hidden) show((i + 1) % 4); }, 2600);
+  }
+</script>

@@ -1,0 +1,90 @@
+---
+// «Расчёт проекта»: посетитель отмечает работы, регион и срок — и отправляет готовое
+// сообщение в WhatsApp или на почту. Форм нет, сайт ничего не сохраняет и не отправляет сам.
+import Icon from './Icon.astro';
+import Tag from './Tag.astro';
+import { site, regions } from '../data/site';
+import { requestTopics } from '../data/services';
+const when = ['Срочно', 'В этом месяце', 'Планируем на сезон', 'Нужен только расчёт'];
+const page = Astro.url.pathname;
+---
+<section class="raschet" id="raschet" aria-labelledby="raschet-title">
+  <div class="wrap raschet-grid">
+    <div class="raschet-intro">
+      <Tag n="→">Расчёт проекта</Tag>
+      <h2 id="raschet-title">Свяжитесь с нами для расчёта проекта</h2>
+      <p class="lead">Отметьте, что нужно сделать, — сообщение соберётся само. Отправьте его в WhatsApp или на почту, инженер ответит и уточнит детали объекта.</p>
+      <ul class="raschet-contacts">
+        <li><a href={`tel:${site.phoneHref}`}><Icon name="phone" /><span>{site.phone}</span></a></li>
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" /><span>{site.email}</span></a></li>
+      </ul>
+    </div>
+
+    <div class="builder" data-builder data-page={page} data-wa={site.whatsapp} data-email={site.email} data-domain={site.domain}>
+      <fieldset>
+        <legend><span class="mono">01</span> Какие работы</legend>
+        <div class="chips">
+          {requestTopics.map((t) => (
+            <label class="chip"><input type="checkbox" name="topic" value={t} /><span>{t}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="mono">02</span> Где объект</legend>
+        <select name="region" aria-label="Регион объекта">
+          <option value="">Выберите регион</option>
+          {regions.map((r) => <option value={r}>{r}</option>)}
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend><span class="mono">03</span> Когда</legend>
+        <div class="chips">
+          {when.map((t) => (
+            <label class="chip"><input type="radio" name="when" value={t} /><span>{t}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="mono">04</span> Коротко об объекте <span class="opt">необязательно</span></legend>
+        <textarea name="note" rows="3" maxlength="600" placeholder="Например: КТП 630 кВА, 1,2 км ВЛ, есть проект"></textarea>
+      </fieldset>
+      <div class="builder-preview" aria-live="polite">
+        <span class="mono">Сообщение</span>
+        <p data-preview></p>
+      </div>
+      <div class="builder-actions">
+        <a class="btn btn--orange" data-send-wa href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener"><Icon name="wa" />Отправить в WhatsApp</a>
+        <a class="btn btn--ghost" data-send-mail href={`mailto:${site.email}`}><Icon name="mail" />На почту</a>
+      </div>
+      <p class="small muted">Данные никуда не сохраняются: сайт только открывает WhatsApp или почту с готовым текстом.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-builder]')) {
+    const { wa, email, domain, page } = el.dataset;
+    const preview = el.querySelector<HTMLElement>('[data-preview]')!;
+    const waBtn = el.querySelector<HTMLAnchorElement>('[data-send-wa]')!;
+    const mailBtn = el.querySelector<HTMLAnchorElement>('[data-send-mail]')!;
+    const build = () => {
+      const topics = [...el.querySelectorAll<HTMLInputElement>('input[name=topic]:checked')].map((i) => i.value);
+      const region = el.querySelector<HTMLSelectElement>('select[name=region]')!.value;
+      const when = el.querySelector<HTMLInputElement>('input[name=when]:checked')?.value;
+      const note = el.querySelector<HTMLTextAreaElement>('textarea[name=note]')!.value.trim();
+      const lines = ['Здравствуйте! Нужен расчёт проекта.'];
+      if (topics.length) lines.push(`Работы: ${topics.join(', ')}.`);
+      if (region) lines.push(`Регион: ${region}.`);
+      if (when) lines.push(`Сроки: ${when.toLowerCase()}.`);
+      if (note) lines.push(`Объект: ${note}`);
+      const text = lines.join('\n');
+      preview.textContent = text;
+      const tagged = `${text}\n\n[сайт ${domain}: ${page}]`;
+      waBtn.href = `https://wa.me/${wa}?text=${encodeURIComponent(tagged)}`;
+      mailBtn.href = `mailto:${email}?subject=${encodeURIComponent('Расчёт проекта — с сайта ' + domain)}&body=${encodeURIComponent(tagged)}`;
+    };
+    el.addEventListener('input', build);
+    el.addEventListener('change', build);
+    build();
+  }
+</script>

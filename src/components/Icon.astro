@@ -1,0 +1,20 @@
+---
+// Небольшой набор иконок (линии 1.8 px, цвет — currentColor)
+interface Props { name: 'phone' | 'wa' | 'mail' | 'arrow' | 'arrow-down' | 'menu' | 'close' | 'check'; class?: string }
+const { name, class: cls = 'ico' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  {name === 'phone' && <path d="M5 4h3.2l1.6 4-2 1.3a11 11 0 0 0 6.9 6.9l1.3-2 4 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.5 16.5 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z" />}
+  {name === 'wa' && (
+    <>
+      <path d="M3.6 20.4l1.2-4.3A8.6 8.6 0 1 1 8 19.3z" />
+      <path d="M9 8.3c.2-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .9-.7 1.7-1.6 1.8-1 .1-2.4-.2-4.2-1.7-1.8-1.6-2.6-3.3-2.6-4.4 0-.6.3-1.2.5-1.6z" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === 'mail' && (<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></>)}
+  {name === 'arrow' && <path d="M5 12h14M13 6l6 6-6 6" />}
+  {name === 'arrow-down' && <path d="M12 5v14M6 13l6 6 6-6" />}
+  {name === 'menu' && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {name === 'close' && <path d="M6 6l12 12M18 6L6 18" />}
+  {name === 'check' && <path d="M5 12.5l4.5 4.5L19 7.5" />}
+</svg>

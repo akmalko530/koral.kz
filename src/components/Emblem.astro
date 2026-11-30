@@ -1,0 +1,34 @@
+---
+// Знак ISS Koral векторно: шестигранник из четырёх сегментов вокруг круга.
+// Сегменты по часовой стрелке от левого верхнего (data-seg 0–3) = четыре направления компании.
+// Цвета — через CSS: .emb-seg (по умолчанию верх оранжевый, низ графитовый, как в логотипе).
+interface Props { class?: string; title?: string; uid?: string }
+const { class: cls = '', title, uid = 'e' + Math.random().toString(36).slice(2, 8) } = Astro.props;
+const C = '366,408';
+// Линии разрезов (как на логотипе): сверху, справа, снизу, слева
+const cuts = [
+  '360,-20 432,135 362,242 ' + C,
+  '760,387 638,447 525,370 ' + C,
+  '373,840 301,682 371,575 ' + C,
+  '-20,430 95,370 208,447 ' + C,
+];
+const segs = [
+  `${C} 362,242 432,135 360,-20 -30,-30 -30,430 95,370 208,447`,
+  `${C} 362,242 432,135 360,-20 770,-30 770,387 638,447 525,370`,
+  `${C} 525,370 638,447 770,387 770,850 373,850 301,682 371,575`,
+  `${C} 371,575 301,682 373,850 -30,850 -30,430 95,370 208,447`,
+];
+---
+<svg class={`emb ${cls}`} viewBox="0 0 733 817" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <defs>
+    <mask id={`m-${uid}`} maskUnits="userSpaceOnUse" x="-40" y="-40" width="820" height="900">
+      <polygon points="366.5,22 711,221 711,596 366.5,795 22,596 22,221" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round" />
+      <circle cx="366.5" cy="408.5" r="166" fill="#000" />
+      {cuts.map((c) => <polyline points={c} fill="none" stroke="#000" stroke-width="26" stroke-linejoin="miter" />)}
+    </mask>
+  </defs>
+  <g mask={`url(#m-${uid})`}>
+    {segs.map((p, i) => <polygon class="emb-seg" data-seg={i} points={p} />)}
+    <circle class="emb-ring" cx="366.5" cy="408.5" r="272" />
+  </g>
+</svg>

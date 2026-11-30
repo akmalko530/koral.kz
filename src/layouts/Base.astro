@@ -1,0 +1,158 @@
+---
+// Общий каркас страницы: шапка, «Расчёт проекта», подвал.
+import '@fontsource-variable/geologica';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import Raschet from '../components/Raschet.astro';
+import { site, nav, waLink } from '../data/site';
+import { directions } from '../data/services';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonLd?: object;
+  /** Шапка поверх фото первого экрана (главная) */
+  overlay?: boolean;
+  raschet?: boolean;
+}
+const { title, description, image = '/img/og.jpg', jsonLd, overlay = true, raschet = true } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
+const waHello = waLink(`Здравствуйте! Пишу с сайта ${site.domain}. `);
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: Astro.site?.href,
+  logo: new URL('/favicon.svg', Astro.site).href,
+  email: site.email,
+  telephone: site.phoneHref,
+  foundingDate: String(site.since),
+  areaServed: { '@type': 'Country', name: 'Казахстан' },
+};
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!allowIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="ru_KZ" />
+    <meta name="theme-color" content="#131416" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class={overlay ? 'has-overlay' : ''}>
+    <a class="skip" href="#main">К содержанию</a>
+    <header class={`hdr ${overlay ? 'hdr--overlay' : ''}`} data-hdr>
+      <div class="wrap hdr-row">
+        <Logo />
+        <nav class="hdr-nav" aria-label="Основное меню">
+          {nav.map((item) => <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <div class="hdr-tools">
+          <a class="hdr-phone" href={`tel:${site.phoneHref}`}><Icon name="phone" /><span>{site.phone}</span></a>
+          <a class="btn btn--orange btn--sm hdr-cta" href="#raschet">Рассчитать проект</a>
+          <button class="hdr-burger" type="button" aria-expanded="false" aria-controls="menu" data-burger aria-label="Меню"><Icon name="menu" /></button>
+        </div>
+      </div>
+      <div class="menu" id="menu" hidden data-menu>
+        <nav class="wrap" aria-label="Меню">
+          {nav.map((item, i) => <a href={item.href}><span class="mono">0{i + 1}</span>{item.label}</a>)}
+          <div class="menu-contacts">
+            <a class="btn btn--orange" href="#raschet" data-menu-close>Рассчитать проект</a>
+            <a class="btn btn--ghost" href={`tel:${site.phoneHref}`}><Icon name="phone" />{site.phone}</a>
+            <a class="btn btn--ghost" href={waHello} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+      {raschet && <Raschet />}
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <Logo class="logo--lg" />
+            <p>{site.tagline}. Строительство, ремонт, производство и поставка — по всему Казахстану с {site.since} года.</p>
+          </div>
+          <div>
+            <h3 class="footer-h">Направления</h3>
+            <ul>
+              {directions.map((d) => <li><a href={d.href}>{d.title}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-h">Компания</h3>
+            <ul>
+              <li><a href="/o-kompanii/">О компании</a></li>
+              <li><a href="/o-kompanii/#tehnika">Техника и база</a></li>
+              <li><a href="/o-kompanii/#partnery">Партнёры</a></li>
+              <li><a href="/kontakty/">Контакты</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-h">Связаться</h3>
+            <ul>
+              <li><a class="footer-phone" href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+              <li><a href={waHello} target="_blank" rel="noopener">Написать в WhatsApp</a></li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li>Работаем по всему Казахстану</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} {site.company}{site.bin && `, БИН ${site.bin}`}</span>
+          <span>Разработано: {site.developer.url ? <a href={site.developer.url}>{site.developer.name}</a> : site.developer.name}</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="fab" href={waHello} target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><Icon name="wa" /></a>
+
+    <script>
+      // Шапка: фон появляется после прокрутки; мобильное меню
+      const hdr = document.querySelector<HTMLElement>('[data-hdr]')!;
+      const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 24);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+      const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+      const setMenu = (open: boolean) => {
+        burger.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+        document.body.classList.toggle('menu-open', open);
+      };
+      burger.addEventListener('click', () => setMenu(menu.hidden));
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
+
+      // Появление блоков при прокрутке
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

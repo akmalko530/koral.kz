@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tag from '../components/Tag.astro';
+import KzMap from '../components/KzMap.astro';
+import { site } from '../data/site';
+import { directions, fleet, partners } from '../data/services';
+---
+<Base
+  title="О компании ISS Koral — энергетика полного цикла с 2019 года"
+  description="ISS Koral на рынке с 2019 года: более 30 сотрудников, собственная база 2 000 м² и спецтехника, 50 объектов в 17 регионах Казахстана."
+>
+  <PageHero title="ISS Koral — профессиональный подход к энергетике" crumb="О компании" img="/img/hero.webp">
+    <p class="lead">Реализуем проекты любой сложности: от строительства до ремонта и поставок.</p>
+  </PageHero>
+
+  <section class="section sheet sheet-grid">
+    <div class="wrap">
+      <Tag n="01">Компания в цифрах</Tag>
+      <div class="stamp" style="margin-top:0">
+        <div><b>{site.since}</b><span>на рынке</span></div>
+        <div><b>{site.staff}</b><span>сотрудников</span></div>
+        <div><b>{site.baseArea}<sup>м²</sup></b><span>собственная база</span></div>
+        <div><b>{site.objects}</b><span>объектов в {site.regions} регионах</span></div>
+      </div>
+      <ol class="numbered" style="margin-top:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px;border-top:0">
+        {directions.map((d) => (
+          <li style="border-top:1px solid var(--line-paper)"><span class="mono">{d.n}</span><h3><a href={d.href}>{d.title}</a></h3><p>{d.short}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="tehnika">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="02">Технические ресурсы</Tag>
+          <h2>Собственная база и спецтехника</h2>
+        </div>
+        <p class="lead">Работаем на своей технике и своей производственной базе — это исключает зависимость от подрядчиков и ускоряет запуск объектов.</p>
+      </div>
+      <div class="split">
+        <div class="photo" style="aspect-ratio: 16 / 10">
+          <img src="/img/base.webp" alt="Производственная база ISS Koral" width="2000" height="1125" loading="lazy" />
+          <div class="photo-cap"><span>Собственная база</span><span>{site.baseArea} м²</span></div>
+        </div>
+        <ol class="numbered">
+          {fleet.map((f, i) => <li><span class="mono">0{i + 1}</span><h3>{f.name}</h3><p>{f.role}</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet">
+    <div class="wrap">
+      <div class="geo">
+        <div data-reveal style="--steel-2:#d4cdc1"><KzMap /></div>
+        <div>
+          <Tag n="03">География</Tag>
+          <h2 style="font-size:clamp(32px,4vw,52px)">Работаем по всему Казахстану</h2>
+          <p class="lead" style="margin-top:20px">Мобильные бригады и собственная техническая база позволяют оперативно реализовать проект в любом регионе страны: {site.regions} регионов покрытия, {site.objects} объектов в разных городах.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet" id="partnery" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <Tag n="04">Нам доверяют</Tag>
+          <h2>Партнёры</h2>
+        </div>
+        <p class="lead">Доверие, проверенное временем.</p>
+      </div>
+      <div class="partners">
+        {partners.map((p) => (
+          <div class="partner">
+            <div class="partner-logo"><img src={p.logo} alt={`Логотип ${p.name}`} loading="lazy" /></div>
+            <b>{p.name}</b>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

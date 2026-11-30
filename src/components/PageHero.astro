@@ -1,0 +1,13 @@
+---
+// Первый экран внутренней страницы: фото фоном, «хлебные крошки», заголовок и подзаголовок.
+interface Props { title: string; crumb: string; img: string; alt?: string }
+const { title, crumb, img } = Astro.props;
+---
+<section class="page-hero">
+  <div class="page-hero-bg"><img src={img} alt="" fetchpriority="high" /></div>
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Вы здесь"><a href="/">Главная</a><span>{crumb}</span></nav>
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</section>
