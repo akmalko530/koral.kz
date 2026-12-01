@@ -1,0 +1,13 @@
+---
+// Карта 2ГИС с карточкой компании (официальный виджет firmsonmap, тот же iframe, что строит DGWidgetLoader.js,
+// но без document.write и чужих скриптов на нашей странице). Грузится, только когда доходит до экрана.
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const { twoGis, geo } = site;
+const options = { pos: { lat: geo.lat, lon: geo.lon, zoom: 15 }, opt: { city: twoGis.city }, org: twoGis.id };
+const src = `https://widgets.2gis.com/widget?type=firmsonmap&options=${encodeURIComponent(JSON.stringify(options))}`;
+---
+<div class="map2gis">
+  <iframe src={src} title={`${site.name} на карте 2ГИС: ${site.city}, ${site.address}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <a class="map2gis-open" href={twoGis.url} target="_blank" rel="noopener"><Icon name="pin" />Открыть в 2ГИС</a>
+</div>

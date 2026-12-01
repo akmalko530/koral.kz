@@ -27,14 +27,26 @@ const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 const waHello = waLink(`Здравствуйте! Пишу с сайта ${site.domain}. `);
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'LocalBusiness',
   name: site.name,
+  legalName: site.company,
   url: Astro.site?.href,
   logo: new URL('/favicon.svg', Astro.site).href,
+  image: new URL('/img/og.jpg', Astro.site).href,
   email: site.email,
   telephone: site.phoneHref,
   foundingDate: String(site.since),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address,
+    addressLocality: site.city,
+    postalCode: site.postalCode,
+    addressCountry: 'KZ',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lon },
+  openingHours: site.hoursLd,
   areaServed: { '@type': 'Country', name: 'Казахстан' },
+  sameAs: [site.instagram, site.twoGis.url],
 };
 ---
 <!doctype html>
@@ -95,7 +107,7 @@ const org = {
         <div class="footer-top">
           <div class="footer-brand">
             <Logo class="logo--lg" />
-            <p>{site.tagline}. Строительство, ремонт, производство и поставка — по всему Казахстану с {site.since} года.</p>
+            <p>{site.tagline}. Строительство, ремонт, производство и поставка — по всему Казахстану с {site.since} года. Офис — в Караганде.</p>
           </div>
           <div>
             <h3 class="footer-h">Направления</h3>
@@ -118,8 +130,14 @@ const org = {
               <li><a class="footer-phone" href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
               <li><a href={waHello} target="_blank" rel="noopener">Написать в WhatsApp</a></li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li>Работаем по всему Казахстану</li>
+              <li><a href="/kontakty/#ofis">{site.city}, {site.address}</a></li>
+              <li>{site.hours}</li>
             </ul>
+            <div class="socials">
+              <a href={site.instagram} target="_blank" rel="noopener" aria-label={`Instagram ${site.instagramName}`}><Icon name="insta" /></a>
+              <a href={site.twoGis.url} target="_blank" rel="noopener" aria-label="ISS Koral в 2ГИС"><span class="socials-2gis">2ГИС</span></a>
+              <a href={waHello} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="wa" /></a>
+            </div>
           </div>
         </div>
         <div class="footer-bottom">

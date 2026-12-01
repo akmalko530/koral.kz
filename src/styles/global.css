@@ -416,3 +416,30 @@ ul { margin: 0; padding: 0; list-style: none; }
 .notfound { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 140px 0 80px; }
 .notfound .emb { width: 160px; margin: 0 auto 32px; }
 .notfound h1 { font-size: clamp(40px, 6vw, 72px); }
+
+/* Офис: адрес, график, Instagram + карта 2ГИС */
+.office { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2px; background: var(--line-paper); border: 1px solid var(--line-paper); }
+.office > * { background: var(--paper); }
+.office-info { padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; }
+.office-info h2 { font-size: clamp(34px, 4vw, 52px); margin-bottom: 28px; }
+.office-list { border-top: 1px solid var(--line-paper); }
+.office-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line-paper); font-size: 18px; font-weight: 500; line-height: 1.35; }
+.office-list .ico { color: var(--orange); margin-top: 1px; }
+.office-list small { display: block; margin-top: 4px; font-size: 14px; font-weight: 340; color: var(--on-paper-2); }
+.office-list a { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.office-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 28px; }
+.map2gis { position: relative; min-height: 460px; background: var(--paper-2); }
+.map2gis iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.map2gis-open { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--ink); color: var(--on-dark); border-radius: var(--r); font-size: 14px; font-weight: 500; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+.map2gis-open .ico { color: var(--orange); width: 18px; height: 18px; }
+.map2gis-open:hover { background: var(--orange); }
+.map2gis-open:hover .ico { color: #fff; }
+@media (max-width: 900px) { .office { grid-template-columns: 1fr; } .map2gis { min-height: 400px; } }
+
+.raschet-office { margin-top: 18px; }
+.raschet-office a:hover { color: var(--orange); }
+
+.socials { display: flex; gap: 8px; margin-top: 18px; }
+.socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line-dark); border-radius: 50%; color: var(--on-dark-2); transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.socials a:hover { color: #fff; border-color: var(--orange); background: var(--orange); }
+.socials-2gis { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.02em; }

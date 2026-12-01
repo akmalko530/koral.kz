@@ -17,7 +17,9 @@ const page = Astro.url.pathname;
       <ul class="raschet-contacts">
         <li><a href={`tel:${site.phoneHref}`}><Icon name="phone" /><span>{site.phone}</span></a></li>
         <li><a href={`mailto:${site.email}`}><Icon name="mail" /><span>{site.email}</span></a></li>
+        <li><a href={site.instagram} target="_blank" rel="noopener"><Icon name="insta" /><span>{site.instagramName}</span></a></li>
       </ul>
+      <p class="raschet-office small muted"><a href="/kontakty/#ofis">{site.city}, {site.address}</a> · {site.hours}</p>
     </div>
 
     <div class="builder" data-builder data-page={page} data-wa={site.whatsapp} data-email={site.email} data-domain={site.domain}>

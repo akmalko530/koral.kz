@@ -4,9 +4,25 @@ export const site = {
   name: 'ISS Koral',
   domain: 'koral.kz',
   tagline: 'Энергетические решения полного цикла',
-  // Юрлицо и БИН клиент пока не прислал — на сайте не показываем.
-  company: 'ISS Koral',
+  // Юрлицо — по карточке 2ГИС («ТОО ISS Koral»). БИН клиент пока не прислал — не показываем.
+  company: 'ТОО «ISS Koral»',
   bin: '',
+  // Адрес и график — из карточки 2ГИС (2026-12-01)
+  city: 'Караганда',
+  address: 'пос. Фёдоровка, ул. Орлова, 99/8',
+  postalCode: '100004',
+  geo: { lat: 49.772241, lon: 73.089103 },
+  hours: 'Пн–Пт 08:00–18:30',
+  hoursLd: ['Mo-Fr 08:00-18:30'],
+  // Ссылки без меток рекламных кампаний и приглашений
+  instagram: 'https://www.instagram.com/iss.koral/',
+  instagramName: '@iss.koral',
+  twoGis: {
+    id: '70000001090903198',
+    city: 'karaganda',
+    url: 'https://2gis.kz/karaganda/firm/70000001090903198',
+    route: 'https://2gis.kz/karaganda/directions/points/%7C73.089103%2C49.772241%3B70000001090903198',
+  },
   phone: '+7 775 888 41 11',
   phoneHref: '+77758884111',
   // WhatsApp — на тот же номер (уточнить у клиента)

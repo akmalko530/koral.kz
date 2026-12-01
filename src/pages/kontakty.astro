@@ -3,14 +3,15 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Tag from '../components/Tag.astro';
 import Icon from '../components/Icon.astro';
+import MapWidget from '../components/MapWidget.astro';
 import { site, waLink } from '../data/site';
 ---
 <Base
-  title="Контакты ISS Koral — расчёт проекта"
-  description={`Свяжитесь с ISS Koral для расчёта проекта: телефон ${site.phone}, WhatsApp, почта ${site.email}. Работаем по всему Казахстану.`}
+  title="Контакты ISS Koral — Караганда, расчёт проекта"
+  description={`ISS Koral: ${site.city}, ${site.address}. Телефон ${site.phone}, WhatsApp, почта ${site.email}. ${site.hours}. Работаем по всему Казахстану.`}
 >
   <PageHero title="Контакты" crumb="Контакты" img="/img/helmet.webp">
-    <p class="lead">Свяжитесь с нами для расчёта проекта — по телефону, в WhatsApp или по почте.</p>
+    <p class="lead">Свяжитесь с нами для расчёта проекта — по телефону, в WhatsApp или по почте. Офис — в Караганде, работаем по всему Казахстану.</p>
   </PageHero>
 
   <section class="section sheet">
@@ -20,11 +21,13 @@ import { site, waLink } from '../data/site';
         <div class="contact">
           <span class="mono">Телефон</span>
           <b>{site.phone}</b>
+          <p>{site.hours}</p>
           <a class="btn btn--orange" href={`tel:${site.phoneHref}`}><Icon name="phone" />Позвонить</a>
         </div>
         <div class="contact">
           <span class="mono">WhatsApp</span>
           <b>{site.phone}</b>
+          <p>Пришлите задачу, фото объекта или документы — ответим в рабочее время.</p>
           <a class="btn btn--ghost" href={waLink(`Здравствуйте! Пишу с сайта ${site.domain}. `)} target="_blank" rel="noopener"><Icon name="wa" />Написать</a>
         </div>
         <div class="contact">
@@ -33,6 +36,27 @@ import { site, waLink } from '../data/site';
           <p>Удобно для тендерной документации, проектов и смет.</p>
           <a class="btn btn--ghost" href={`mailto:${site.email}`}><Icon name="mail" />Написать письмо</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet sheet-grid" id="ofis" style="padding-top:0" aria-labelledby="ofis-title">
+    <div class="wrap">
+      <Tag n="02">Как нас найти</Tag>
+      <div class="office">
+        <div class="office-info">
+          <h2 id="ofis-title">{site.city}</h2>
+          <ul class="office-list">
+            <li><Icon name="pin" /><span>{site.address}<small>{site.postalCode}, {site.city}</small></span></li>
+            <li><Icon name="clock" /><span>{site.hours}<small>Сб и Вс — выходной</small></span></li>
+            <li><Icon name="insta" /><span><a href={site.instagram} target="_blank" rel="noopener">{site.instagramName}</a><small>Instagram: объекты и новости</small></span></li>
+          </ul>
+          <div class="office-actions">
+            <a class="btn btn--orange" href={site.twoGis.route} target="_blank" rel="noopener"><Icon name="route" />Маршрут в 2ГИС</a>
+            <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener"><Icon name="insta" />Instagram</a>
+          </div>
+        </div>
+        <MapWidget />
       </div>
     </div>
   </section>
