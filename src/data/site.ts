@@ -11,7 +11,8 @@ export const site = {
   phoneHref: '+77758884111',
   // WhatsApp — на тот же номер (уточнить у клиента)
   whatsapp: '77758884111',
-  email: 'iss.koral@bk.ru',
+  // Ящик на хостинге Hoster.kz (Plesk, подписка ТОО «Rasuak»), создан 2026-12-01. Прежний адрес из презентации — iss.koral@bk.ru
+  email: 'info@koral.kz',
   // Цифры со слайдов «О компании», «Технические ресурсы», «География»
   since: 2019,
   staff: '30+',
